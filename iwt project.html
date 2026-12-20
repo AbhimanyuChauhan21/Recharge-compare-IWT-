@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recharge Compare</title>
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: #333;
+}
+
+nav {
+  background-color: red;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: yellow;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 15px 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 20px 18px;
+  border-bottom: 4px solid red;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background-color: yellow;
+  color: red;
+}
+
+section {
+  padding: 50px 20px;
+}
+
+section h2 {
+  text-align: center;
+  color: red;
+  font-size: 32px;
+  margin: 0 0 25px 0;
+}
+#home {
+  background-color: yellow;
+  text-align: center;
+  padding: 80px 20px;
+  border-bottom: 6px solid red;
+}
+
+#home h1 {
+  margin: 0;
+  color: red;
+  font-size: 44px;
+  animation: slideDown 1s;
+}
+
+#home p {
+  font-size: 18px;
+  margin: 15px 0 25px 0;
+}
+
+.btn {
+  display: inline-block;
+  background-color: red;
+  color: white;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 5px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+  background-color: white;
+  color: red;
+  transform: translateY(-3px);
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  width: 250px;
+  background-color: white;
+  border: 2px solid yellow;
+  border-top: 8px solid red;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeIn 1s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 6px 6px 0 yellow;
+}
+
+.operator {
+  display: inline-block;
+  background-color: yellow;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.price {
+  color: red;
+  font-size: 36px;
+  font-weight: bold;
+  margin: 15px 0 5px 0;
+}
+
+.validity {
+  color: gray;
+  margin: 0 0 15px 0;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+}
+
+.card li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.perday {
+  font-weight: bold;
+}
+
+.card .btn {
+  display: block;
+}
+
+.card .btn:hover {
+  background-color: yellow;
+}
+
+.best {
+  border-color: red;
+}
+
+.badge {
+  background-color: red;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 10px;
+  animation: blink 1.5s infinite;
+}
+
+#compare {
+  background-color: #fff8cc;
+}
+
+.table-box {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.table-box h3 {
+  color: red;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  background-color: white;
+}
+
+th {
+  background-color: red;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover td {
+  background-color: yellow;
+}
+.small-note {
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+}
+
+.operator-box {
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  animation: fadeIn 1s;
+}
+
+.operator-box h3 {
+  background-color: yellow;
+  color: red;
+  margin: 0;
+  padding: 12px;
+  border-left: 8px solid red;
+}
+
+.operator-box a {
+  color: red;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.operator-box a:hover {
+  color: black;
+}
+
+#contact {
+  background-color: #fff8cc;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px 0;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: red;
+  box-shadow: 0 0 8px yellow;
+}
+
+form .btn {
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: red;
+  color: white;
+  font-size: 14px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%   { background-color: red; }
+  50%  { background-color: #ff6666; }
+  100% { background-color: red; }
+}
+
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    padding: 12px 14px;
+  }
+
+  #home h1 {
+    font-size: 30px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RechargeCompare</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#allplans">All Plans</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <h1>Compare Recharge Plans</h1>
+  <p>Find the cheapest plan for your mobile</p>
+  <a href="#plans" class="btn">See popular plans</a>
+</section>
+
+<section id="plans">
+  <h2>Popular Plans</h2>
+  <div class="container">
+
+    <div class="card best">
+      <span class="badge">More data</span><br>
+      <span class="operator">Jio</span>
+      <div class="price">₹349</div>
+      <p class="validity">28 days</p>
+      <ul>
+        <li>2 GB data per day</li>
+        <li>Unlimited 5G for eligible users</li>
+        <li class="perday">₹12.46 per day</li>
+      </ul>
+      <a href="https://www.jio.com" target="_blank" class="btn">Recharge on Jio</a>
+    </div>
+
+    <div class="card">
+      <span class="operator">Airtel</span>
+      <div class="price">₹349</div>
+      <p class="validity">28 days</p>
+      <ul>
+        <li>1.5 GB data per day</li>
+        <li>Unlimited 5G</li>
+        <li class="perday">₹12.46 per day</li>
+      </ul>
+      <a href="https://www.airtel.in" target="_blank" class="btn">Recharge on Airtel</a>
+    </div>
+
+    <div class="card">
+      <span class="operator">Vi</span>
+      <div class="price">₹349</div>
+      <p class="validity">28 days</p>
+      <ul>
+        <li>1.5 GB data per day</li>
+        <li>Unlimited 5G</li>
+        <li class="perday">₹12.46 per day</li>
+      </ul>
+      <a href="https://www.myvi.in" target="_blank" class="btn">Recharge on Vi</a>
+    </div>
+
+    <div class="card">
+      <span class="operator">Jio</span>
+      <div class="price">₹103</div>
+      <p class="validity">28 days</p>
+      <ul>
+        <li>5 GB data in total</li>
+        <li>No calls or SMS</li>
+        <li class="perday">₹3.68 per day</li>
+      </ul>
+      <a href="https://www.jio.com" target="_blank" class="btn">Recharge on Jio</a>
+    </div>
+
+    <div class="card">
+      <span class="operator">Jio</span>
+      <div class="price">₹3,599</div>
+      <p class="validity">365 days</p>
+      <ul>
+        <li>Annual plan</li>
+        <li>Data: check the app</li>
+        <li class="perday">₹9.86 per day</li>
+      </ul>
+      <a href="https://www.jio.com" target="_blank" class="btn">Recharge on Jio</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Compare Plans</h2>
+  <div class="table-box">
+    <h3>₹349 plans, 28 days</h3>
+    <table>
+      <tr>
+        <th>Operator</th>
+        <th>Price</th>
+        <th>Data per day</th>
+        <th>Total data</th>
+      </tr>
+      <tr>
+        <td>Jio</td>
+        <td>₹349</td>
+        <td>2 GB</td>
+        <td>56 GB</td>
+      </tr>
+      <tr>
+        <td>Airtel</td>
+        <td>₹349</td>
+        <td>1.5 GB</td>
+        <td>42 GB</td>
+      </tr>
+      <tr>
+        <td>Vi</td>
+        <td>₹349</td>
+        <td>1.5 GB</td>
+        <td>42 GB</td>
+      </tr>
+    </table>
+  </div>
+</section>
+<section id="allplans">
+  <h2>All Plans by Company</h2>
+  <p class="small-note">Last checked 20 December 2026. "Check app" means the detail is not confirmed. Prices can differ by state.</p>
+
+  <div class="operator-box">
+    <h3>Jio</h3>
+    <table>
+      <tr><th>Price</th><th>Validity</th><th>Data</th><th>Notes</th></tr>
+      <tr><td>₹103</td><td>28 days</td><td>5 GB total</td><td>Data only, no calls or SMS</td></tr>
+      <tr><td>₹349</td><td>28 days</td><td>2 GB / day</td><td>Unlimited 5G for eligible users</td></tr>
+      <tr><td>₹3,599</td><td>365 days</td><td>Check app</td><td>Annual plan</td></tr>
+    </table>
+    <a href="https://www.jio.com" target="_blank">See all Jio plans</a>
+  </div>
+
+  <div class="operator-box">
+    <h3>Airtel</h3>
+    <table>
+      <tr><th>Price</th><th>Validity</th><th>Data</th><th>Notes</th></tr>
+      <tr><td>₹349</td><td>28 days</td><td>1.5 GB / day</td><td>Unlimited 5G</td></tr>
+    </table>
+    <a href="https://www.airtel.in" target="_blank">See all Airtel plans</a>
+  </div>
+
+  <div class="operator-box">
+    <h3>Vi</h3>
+    <table>
+      <tr><th>Price</th><th>Validity</th><th>Data</th><th>Notes</th></tr>
+      <tr><td>₹349</td><td>28 days</td><td>1.5 GB / day</td><td>Unlimited 5G</td></tr>
+    </table>
+    <a href="https://www.myvi.in" target="_blank">See all Vi plans</a>
+  </div>
+
+  <div class="operator-box">
+    <h3>BSNL</h3>
+    <table>
+      <tr><th>Price</th><th>Validity</th><th>Data</th><th>Notes</th></tr>
+      <tr><td>Check app</td><td>Check app</td><td>Check app</td><td>Not confirmed</td></tr>
+    </table>
+    <a href="https://www.bsnl.co.in" target="_blank">See all BSNL plans</a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <label for="name"> name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label for="mobile">Mobile number</label>
+    <input type="text" id="mobile" placeholder="Enter your mobile number">
+
+    <label for="operator">Operator</label>
+    <select id="operator">
+      <option>Jio</option>
+      <option>Airtel</option>
+      <option>Vi</option>
+      <option>BSNL</option>
+    </select>
+
+    <label for="msg">Message</label>
+    <textarea id="msg" rows="4" placeholder="Write your message"></textarea>
+
+    <button type="button" class="btn">Send</button>
+  </form>
+</section>
+<footer>
+  Check the operator's app or website for the latest plans and prices.
+</footer>
+
+</body>
+</html>
